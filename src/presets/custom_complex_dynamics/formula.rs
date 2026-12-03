@@ -52,6 +52,16 @@ ops_factory!(
     Operator::make_unary("cosh", |z| z.cosh()),
     Operator::make_unary("tanh", |z| z.tanh()),
 
+    // 逆三角関数
+    Operator::make_unary("asin", |z| z.asin()),
+    Operator::make_unary("acos", |z| z.acos()),
+    Operator::make_unary("atan", |z| z.atan()),
+
+    // 逆双曲線関数
+    Operator::make_unary("asinh", |z| z.asinh()),
+    Operator::make_unary("acosh", |z| z.acosh()),
+    Operator::make_unary("atanh", |z| z.atanh()),
+
     // 指数・対数
     Operator::make_unary("exp", |z| z.exp()),
     Operator::make_unary("log", |z| z.ln()),
@@ -60,7 +70,18 @@ ops_factory!(
     // その他
     Operator::make_unary("sqrt", |z| z.sqrt()),
     Operator::make_unary("conj", |z| z.conj()),
-    Operator::make_unary("abs", |z| Complex::new(z.norm(), 0.0))
+    Operator::make_unary("abs", |z| Complex::new(z.norm(), 0.0)),
+    Operator::make_unary("arg", |z| Complex::new(z.arg(), 0.0)),
+    Operator::make_bin(
+        "polar",
+        BinOp {
+            apply: |r: Complex<Float>, th: Complex<Float>| {
+                Complex::from_polar(r.re, th.re)
+            },
+            prio: 4,
+            is_commutative: false,
+        },
+    )
 
     /*
     // ランダム

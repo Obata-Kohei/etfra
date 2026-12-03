@@ -35,12 +35,17 @@ impl Dynamics for CustomComplexDynamics {
         let x = Complex::new(z.re, 0.0);
         let y = Complex::new(0.0, z.im);
 
+        let r = Complex::new(z.norm(), 0.0);
+        let th = Complex::new(z.arg(), 0.0);
+
         let vars: Vec<_> = self.expr.var_names().iter().map(|name| {
             match name.as_str() {
                 "c" => *c,
                 "x" => x,
                 "y" => y,
                 "z" => *z,
+                "r" => r,
+                "th" => th,  // ラジアン．値域 = (-PI, +PI]
                 _ => Complex::new(Float::NAN, Float::NAN),
             }
         }).collect();
